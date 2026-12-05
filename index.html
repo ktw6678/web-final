@@ -23,41 +23,51 @@
       font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.45;
+      font-size: 13px;
     }
 
     .wrap {
-      max-width: 1080px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 24px 20px 48px;
+      padding: 16px 24px 28px;
     }
 
     header {
       border-bottom: 2px solid var(--primary);
-      padding-bottom: 14px;
-      margin-bottom: 24px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     header h1 {
-      margin: 0 0 6px;
-      font-size: 28px;
+      margin: 0;
+      font-size: 22px;
       color: var(--primary);
     }
 
     header .sub {
       margin: 0;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
+    }
+
+    header .sub a {
+      color: var(--primary);
+      text-decoration: none;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-      margin-bottom: 18px;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 900px) {
       .grid-2 {
         grid-template-columns: 1fr;
       }
@@ -66,37 +76,45 @@
     section.box {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 18px 20px;
-      margin-bottom: 18px;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+
+    .grid-2 section.box {
+      margin-bottom: 0;
     }
 
     section.box h2 {
-      margin: 0 0 12px;
-      font-size: 18px;
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    p {
+      margin: 0 0 6px;
     }
 
     ul {
       margin: 0;
-      padding-left: 20px;
+      padding-left: 18px;
     }
 
     li {
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 14px;
-      margin-top: 8px;
+      font-size: 13px;
+      margin-top: 6px;
     }
 
     th, td {
       border: 1px solid var(--line);
-      padding: 10px;
+      padding: 7px 10px;
       text-align: left;
-      vertical-align: top;
+      vertical-align: middle;
     }
 
     th {
@@ -106,31 +124,36 @@
 
     .preview-card {
       border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 12px;
+      border-radius: 6px;
+      padding: 10px;
       background: #f8fafc;
     }
 
     .preview-card code {
       display: block;
       word-break: break-all;
-      font-size: 12px;
-      margin-bottom: 10px;
+      font-size: 11px;
+      margin-bottom: 8px;
       color: #1e293b;
     }
 
-    .preview-card img,
-    .sketch-box img {
-      width: 100%;
-      max-height: 260px;
-      object-fit: cover;
+    .placeholder-box {
+      height: 110px;
+      border: 1px dashed #94a3b8;
       border-radius: 6px;
-      border: 1px solid var(--line);
-      display: block;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      padding: 8px;
     }
 
     .caption {
-      margin-top: 8px;
+      margin-top: 6px;
+      margin-bottom: 0;
       font-size: 12px;
       color: var(--muted);
     }
@@ -138,13 +161,7 @@
     .sketch-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    @media (max-width: 768px) {
-      .sketch-grid {
-        grid-template-columns: 1fr;
-      }
+      gap: 10px;
     }
   </style>
 </head>
@@ -152,7 +169,7 @@
   <div class="wrap">
     <header>
       <h1>기말 프로젝트 기획서</h1>
-      <p class="sub">스파이더맨 시네마 보드 / https://ktw6678.github.io/web-final/plan/</p>
+      <p class="sub">스파이더맨 시네마 보드 / <a href="https://ktw6678.github.io/web-final/">https://ktw6678.github.io/web-final/</a></p>
     </header>
 
     <div class="grid-2">
@@ -206,7 +223,7 @@
         <h2>4. 주소창 호출 결과</h2>
         <div class="preview-card">
           <code>https://www.aladin.co.kr/ttb/api/ItemSearch.aspx?ttbkey=KEY&amp;Query=스파이더맨&amp;output=js&amp;Version=20131101</code>
-          <img src="call.png" alt="주소창 호출 결과">
+          <div class="placeholder-box">call.png (대표 요청 주소 호출 결과 캡처 이미지 위치)</div>
           <p class="caption">call.png : 대표 요청 주소를 호출했을 때 item 배열에 관련 도서 검색 결과 목록이 정상적으로 반환되는 화면</p>
         </div>
       </section>
@@ -215,11 +232,11 @@
         <h2>5. 화면 스케치</h2>
         <div class="sketch-grid">
           <div class="sketch-box">
-            <img src="sketch-board.jpg" alt="보드 화면 스케치">
+            <div class="placeholder-box">sketch-board.jpg<br>(보드 화면 스케치)</div>
             <p class="caption">보드 : 상단 검색창·정렬 선택 상자·찜 개수 표시와 영화 카드 그리드가 배치된 메인 화면</p>
           </div>
           <div class="sketch-box">
-            <img src="sketch-plusone.jpg" alt="플러스원 페이지 스케치">
+            <div class="placeholder-box">sketch-plusone.jpg<br>(플러스원 페이지 스케치)</div>
             <p class="caption">플러스원 페이지 : 검색창과 관련 도서·콘텐츠 카드 목록이 나열되는 추가 페이지 화면</p>
           </div>
         </div>
