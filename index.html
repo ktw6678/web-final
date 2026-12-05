@@ -3,59 +3,248 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>스파이더맨 시네마 보드</title>
-  <link rel="stylesheet" href="style.css">
+  <title>기말 프로젝트 기획서 - 스파이더맨 시네마 보드</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --primary: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      color: var(--primary);
+    }
+
+    header .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    section.box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    section.box h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eff6ff;
+      font-weight: 700;
+    }
+
+    .preview-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+
+    .preview-card code {
+      display: block;
+      word-break: break-all;
+      font-size: 12px;
+      margin-bottom: 10px;
+      color: #1e293b;
+    }
+
+    .preview-card img,
+    .sketch-box img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      display: block;
+    }
+
+    .caption {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .sketch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .sketch-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <h1>스파이더맨 시네마 보드</h1>
-      <nav class="nav-links">
-        <a href="#board">보드</a>
-        <a href="plan/">기획서</a>
-      </nav>
-      <button type="button" id="themeToggle" class="theme-btn">다크 모드</button>
-    </div>
-  </header>
+  <div class="wrap">
+    <header>
+      <h1>기말 프로젝트 기획서</h1>
+      <p class="sub">스파이더맨 시네마 보드 / https://ktw6678.github.io/web-final/plan/</p>
+    </header>
 
-  <main>
-    <div class="toolbar">
-      <input id="q" type="search" placeholder="영화 제목 검색">
+    <div class="grid-2">
+      <section class="box">
+        <h2>1. 이름, GitHub 아이디, 사이트 이름</h2>
+        <ul>
+          <li><strong>이름 :</strong> 김태완</li>
+          <li><strong>GitHub 아이디 :</strong> ktw6678</li>
+          <li><strong>사이트 이름 :</strong> 스파이더맨 시네마 보드</li>
+        </ul>
+      </section>
 
-      <fieldset id="typeFilter">
-        <legend>보기</legend>
-        <label><input type="radio" name="type" value="all" checked> 전체</label>
-        <label><input type="radio" name="type" value="mine"> 내 영화</label>
-        <label><input type="radio" name="type" value="boxoffice"> 박스오피스</label>
-      </fieldset>
-
-      <div class="sort-wrap">
-        <label for="sort">정렬</label>
-        <select id="sort">
-          <option value="rating">평점순</option>
-          <option value="year">최신 개봉순</option>
-          <option value="title">제목 가나다순</option>
-        </select>
-        <p class="summary"><span id="count"></span>, 찜 <span id="likeCount">0</span>편</p>
-      </div>
+      <section class="box">
+        <h2>2. 누구를 위한 사이트와 영화 사이트 계획</h2>
+        <p><strong>한 줄 :</strong> 스파이더맨 시리즈와 영화를 좋아하는 대학 동기들이 함께 보고 고를 수 있는 영화 사이트</p>
+        <ul>
+          <li><strong>보드 :</strong> 스파이더맨 시리즈 및 추천 영화 포스터, 평점 배지, 제목 검색, 정렬, 찜(하트) 기능</li>
+          <li><strong>박스오피스 :</strong> 일별 박스오피스 순위 10편과 포스터, 개봉일, 관객 수 정보</li>
+          <li><strong>상세 :</strong> 선택한 영화의 줄거리, 장르, 상영시간, 원제 등 상세 정보 모달 제공</li>
+        </ul>
+      </section>
     </div>
 
-    <section class="board" id="board"></section>
-    <p class="state-empty">조건에 맞는 영화가 없습니다.</p>
+    <section class="box">
+      <h2>3. 플러스원 페이지 : 영화 관련 도서·코믹스 탐색 페이지</h2>
+      <p>영화를 보고 난 뒤 원작 코믹스나 관련 도서, 추천 콘텐츠를 키워드로 검색해 볼 수 있는 페이지</p>
+      <table>
+        <thead>
+          <tr>
+            <th>API</th>
+            <th>제공기관</th>
+            <th>대표 요청 주소</th>
+            <th>키 이름</th>
+            <th>키 발급 상태</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>알라딘 도서 검색 API (또는 Kakao 책 검색 API)</td>
+            <td>알라딘 (또는 Kakao Developers)</td>
+            <td>https://www.aladin.co.kr/ttb/api/ItemSearch.aspx?ttbkey=KEY&amp;Query=스파이더맨&amp;output=js&amp;Version=20131101</td>
+            <td>PLUSONE_KEY</td>
+            <td>신청함(승인 대기)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-    <dialog id="detail">
-      <div id="detailBody"></div>
-      <button type="button" id="closeDetail">닫기</button>
-    </dialog>
-  </main>
+    <div class="grid-2">
+      <section class="box">
+        <h2>4. 주소창 호출 결과</h2>
+        <div class="preview-card">
+          <code>https://www.aladin.co.kr/ttb/api/ItemSearch.aspx?ttbkey=KEY&amp;Query=스파이더맨&amp;output=js&amp;Version=20131101</code>
+          <img src="call.png" alt="주소창 호출 결과">
+          <p class="caption">call.png : 대표 요청 주소를 호출했을 때 item 배열에 관련 도서 검색 결과 목록이 정상적으로 반환되는 화면</p>
+        </div>
+      </section>
 
-  <footer>
-    <p>이 사이트는 TMDB API를 사용하지만 TMDB의 보증이나 인증을 받지 않았습니다. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
-    <p>포스터와 영화 정보: TMDB (https://www.themoviedb.org)</p>
-    <p>박스오피스 데이터: 영화진흥위원회 영화관입장권통합전산망(KOBIS), 기준일 2026-10-06</p>
-  </footer>
+      <section class="box">
+        <h2>5. 화면 스케치</h2>
+        <div class="sketch-grid">
+          <div class="sketch-box">
+            <img src="sketch-board.jpg" alt="보드 화면 스케치">
+            <p class="caption">보드 : 상단 검색창·정렬 선택 상자·찜 개수 표시와 영화 카드 그리드가 배치된 메인 화면</p>
+          </div>
+          <div class="sketch-box">
+            <img src="sketch-plusone.jpg" alt="플러스원 페이지 스케치">
+            <p class="caption">플러스원 페이지 : 검색창과 관련 도서·콘텐츠 카드 목록이 나열되는 추가 페이지 화면</p>
+          </div>
+        </div>
+      </section>
+    </div>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+    <div class="grid-2">
+      <section class="box">
+        <h2>6. 퍼뜨릴 계획과 받고 싶은 페이지</h2>
+        <ul>
+          <li><strong>누구에게 :</strong> 영화를 같이 보거나 이야기 나누는 목원대학교 동기 및 주변 친구들</li>
+          <li><strong>왜 쓸모 :</strong> 영화 검색·정렬과 박스오피스 확인, 원작·관련 도서 탐색까지 한 사이트에서 바로 이어서 볼 수 있어서</li>
+          <li><strong>받고 싶은 페이지 :</strong> 영화 감상 후 함께 즐길 간식·레시피 추천 페이지 또는 영화 촬영지·명소 소개 페이지</li>
+        </ul>
+      </section>
+
+      <section class="box">
+        <h2>7. 13~15주차 일정과 위험, 대안</h2>
+        <ul>
+          <li><strong>일정 :</strong> 13주차 web-final 저장소 설정 및 TMDB·KOBIS fetch 연동 / 14주차 보드·박스오피스·상세·플러스원 페이지 구현 / 15주차 동료와 PR 주고받기 및 최종 배포 점검</li>
+          <li><strong>플러스원 API 키 승인이 늦어질 경우 :</strong> 즉시 발급되는 무료 API(예: Kakao 책 검색 API 또는 식약처 레시피 API)로 교체해 진행한다</li>
+          <li><strong>PR 교환이나 외부 데이터 연동에서 오류가 발생할 경우 :</strong> 기본 보드·박스오피스·상세 기능을 먼저 안정적으로 완성한 뒤 단계적으로 병합한다</li>
+        </ul>
+      </section>
+    </div>
+  </div>
 </body>
 </html>
