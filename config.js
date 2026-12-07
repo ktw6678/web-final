@@ -1,6 +1,12 @@
 // config.js : 사이트 설정(저장소에 올림). 키는 여기에 쓰지 않습니다(키는 keys.js).
+// TODO 플러스원: pages/README.md 3절대로 pages/내아이디/ 폴더를 만들고 빈 틀 5개(keys.js 포함)로 내 플러스원 페이지 만들기
 const CONFIG = {
-  SITE_NAME: "스파이더맨 시네마 보드",
-  MY_ID: "ktw6678",
-  PAGES: []
+  SITE_NAME: "스파이더맨 시네마 보드", // 공용 헤더의 서비스 이름
+  MY_ID: "ktw6678",                    // 내 GitHub 아이디(소문자). 내 플러스원 메뉴가 pages/MY_ID/ 로 감
+  PAGES: [                             // PR로 받아 Merge한 동료 페이지(받은 뒤 내가 한 줄씩 더함)
+    { id: "03hyunseok04-crypto", name: "일석이조" },
+    { id: "2651017", name: "영화 OST·테마곡 아카이브" },
+    { id: "kimss07", name: "자전거 위치 찾기" },
+    { id: "nan041768-ui", name: "과물입보드" }
+  ]
 };
